@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> مــــاه طــــرح </title>
+    <meta name="description" content="پورتفولیوی حرفه‌ای طراحی گرافیک - بنر، لوگو، کارت ویزیت و تقویم">
+    
+    <!-- Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Persian-inspired Color Palette */
+            --primary-gradient: linear-gradient(135deg, #2D46B9 0%, #1A237E 50%, #4A148C 100%);
+            --accent-gradient: linear-gradient(135deg, #F4B400 0%, #D84315 100%);
+            --success-color: #00C853;
+            
+            /* Elegant Colors */
+            --primary-dark: #1A237E;
+            --primary-light: #7C4DFF;
+            --accent-gold: #FFB300;
+            --accent-turquoise: #00BFA5;
+            --bg-light: #F8F9FF;
+            --bg-dark: #1A1A2E;
+            --text-dark: #2C3E50;
+            --text-light: #ECEFF1;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.16);
+            --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.24);
+            
+            /* Transitions */
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        /* ==================== Header & Navigation ==================== */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid transparent;
+            border-image: var(--primary-gradient) 1;
+            transition: all var(--transition-base);
+        }
+        
+        .header.scrolled {
+            box-shadow: var(--shadow-lg);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Lalezar', 'Tahoma', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform var(--transition-base);
+            position: relative;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo::before {
+            content: '🌙';
+            font-size: 1.8rem;
+            animation: rotateMoon 20s linear infinite;
+        }
+        
+        @keyframes rotateMoon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-xs);
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            position: relative;
+            transition: all var(--transition-base);
+            overflow: hidden;
+        }
+        
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary-gradient);
+            z-index: -1;
+            transition: width var(--transition-base);
+            border-radius: 50px;
+        }
+        
+        .nav-menu a:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: var(--spacing-xs);
+            z-index: 1001;
+        }
+        
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: var(--primary-dark);
+            border-radius: 3px;
+            transition: all var(--transition-base);
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        /* ==================== Hero Section ==================== */
+        .hero {
+            background: var(--primary-gradient);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+            padding: var(--spacing-xl) 0;
+            color: white;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-family: 'Lalezar', 'Tahoma', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease both;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            font-weight: 400;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+            margin-top: var(--spacing-lg);
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.875rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all var(--transition-base);
+            font-size: 1rem;
+        }
+        
+        .badge:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .badge i {
+            font-size: 1.3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 1.1rem 2.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: 2px solid white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary-dark);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        /* Decorative Elements */
+        .hero-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .shape:nth-child(1) {
+            top: 10%;
+            right: 10%;
+            font-size: 5rem;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            bottom: 15%;
+            left: 15%;
+            font-size: 4rem;
+            animation-delay: 5s;
+        }
+        
+        .shape:nth-child(3) {
+            top: 50%;
+            right: 5%;
+            font-size: 3rem;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        /* ==================== Services Section ==================== */
+        .services {
+            background: white;
+            padding: var(--spacing-xl) 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Lalezar', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: var(--spacing-md);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+            color: white;
+            transition: all var(--transition-base);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 1;
+            transition: opacity var(--transition-base);
+            z-index: 1;
+        }
+        
+        .service-card:nth-child(1)::before {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .service-card:nth-child(2)::before {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .service-card:nth-child(3)::before {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .service-card:nth-child(4)::before {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .service-card:nth-child(5)::before {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .service-card:nth-child(6)::before {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+        
+        .service-card > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+        }
+        
+        .service-card p {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        /* ==================== Portfolio Grid ==================== */
+        .portfolio {
+            background: var(--bg-light);
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .portfolio-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        
+        .portfolio-image {
+            width: 100%;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4.5rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .portfolio-item:nth-child(2n) .portfolio-image {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+        
+        .portfolio-item:nth-child(3n) .portfolio-image {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+        
+        .portfolio-item:nth-child(4n) .portfolio-image {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+        
+        .portfolio-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+        }
+        
+        .portfolio-image i {
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .overlay-icon {
+            font-size: 3rem;
+            color: white;
+            transform: scale(0.8);
+            transition: transform var(--transition-base);
+        }
+        
+        .portfolio-item:hover .overlay-icon {
+            transform: scale(1);
+        }
+        
+        .portfolio-info {
+            padding: var(--spacing-md);
+        }
+        
+        .portfolio-category {
+            color: var(--primary-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .portfolio-info h4 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+        
+        .portfolio-info p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* ==================== Stats Section ==================== */
+        .stats-section {
+            background: white;
+            padding: var(--spacing-xl) 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: var(--spacing-md);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Lalezar', sans-serif;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        /* ==================== Skills Section ==================== */
+        .skills {
+            background: var(--bg-light);
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .skill-item {
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .skill-percentage {
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+        
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            transition: width 1.5s ease;
+        }
+        
+        /* ==================== Testimonials ==================== */
+        .testimonials {
+            background: white;
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: var(--spacing-lg);
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 5rem;
+            color: var(--primary-light);
+            opacity: 0.1;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .author-info h5 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        /* ==================== Contact Section ==================== */
+        .contact {
+            background: var(--primary-gradient);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            padding: var(--spacing-xl) 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)" /></svg>');
+            opacity: 0.3;
+        }
+        
+        .contact-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-base);
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+        
+        .contact-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .contact-item p,
+        .contact-item a {
+            font-size: 1rem;
+            opacity: 0.95;
+            color: white;
+            text-decoration: none;
+            transition: opacity var(--transition-base);
+        }
+        
+        .contact-item a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .social-link {
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all var(--transition-base);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+        }
+        
+        .social-link:hover {
+            background: white;
+            color: var(--primary-dark);
+            transform: translateY(-5px) rotate(360deg);
+            border-color: transparent;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* ==================== Footer ==================== */
+        .footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: var(--spacing-md) 0;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: #B0BEC5;
+            font-size: 0.95rem;
+        }
+        
+        .footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color var(--transition-base);
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        /* ==================== Floating Action Button ==================== */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+            z-index: 999;
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .fab.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .fab:hover {
+            transform: scale(1.15) rotate(360deg);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* ==================== Animations ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ==================== Responsive Design ==================== */
+        @media (max-width: 1024px) {
+            :root {
+                --spacing-lg: 3rem;
+                --spacing-xl: 4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background: rgba(42, 53, 202, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: var(--spacing-xl) var(--spacing-md);
+                gap: 0;
+                transition: right var(--transition-slow);
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu a {
+                color: white;
+                padding: 1rem;
+                width: 100%;
+                border-radius: 12px;
+                margin-bottom: var(--spacing-sm);
+            }
+            
+            .nav-menu a:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .hero {
+                min-height: 70vh;
+                padding: var(--spacing-lg) 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .badge {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .services,
+            .portfolio,
+            .stats-section,
+            .skills,
+            .testimonials,
+            .contact {
+                padding: var(--spacing-lg) 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: var(--spacing-md);
+            }
+            
+            .services-grid,
+            .portfolio-grid,
+            .stats-grid,
+            .skills-grid,
+            .testimonials-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .fab {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            :root {
+                --spacing-md: 1.5rem;
+                --spacing-lg: 2rem;
+                --spacing-xl: 3rem;
+            }
+            
+            .container {
+                padding: 0 var(--spacing-sm);
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .service-card {
+                padding: var(--spacing-md);
+            }
+            
+            .service-icon {
+                font-size: 3rem;
+            }
+            
+            .portfolio-image {
+                height: 220px;
+                font-size: 3.5rem;
+            }
+        }
+        
+        /* ==================== Accessibility ==================== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        a:focus,
+        button:focus {
+            outline: 3px solid var(--accent-gold);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <span>مــــاه طــــرح</span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span>مـحـمـدرضـا عـسـاکـره</span>
+                </div>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#services">خدمات</a></li>
+                    <li><a href="#portfolio">نمونه کارها</a></li>
+                    <li><a href="#skills">مهارت‌ها</a></li>
+                    <li><a href="#testimonials">نظرات</a></li>
+                    <li><a href="#contact">تماس</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-shapes">
+            <div class="shape">🎨</div>
+            <div class="shape">✨</div>
+            <div class="shape">🖌️</div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1>طراحی گرافیک حرفه‌ای<br>که برند شما را متمایز می‌کند</h1>
+                <p class="hero-subtitle">از بنر و لوگو تا کارت ویزیت و تقویم - تجربه خلاقیت بی‌حد و مرز در هر پروژه</p>
+                
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-award"></i>
+                        <span>2+ سال تجربه</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>127+ پروژه موفق</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-users"></i>
+                        <span>125+ مشتری راضی</span>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="#portfolio" class="btn-primary">
+                        <i class="fas fa-images"></i>
+                        <span>مشاهده نمونه کارها</span>
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <i class="fas fa-envelope"></i>
+                        <span>تماس با من</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">خدمات طراحی گرافیک</h2>
+            <p class="section-subtitle">ارائه طرح‌های خلاقانه و حرفه‌ای برای تمامی نیازهای بصری شما</p>
+            
+            <div class="services-grid">
+                <a href="banners.html" class="service-card">
+                    <i class="service-icon fas fa-flag"></i>
+                    <h3>طراحی بنر و پوستر</h3>
+                    <p>طراحی بنرهای تبلیغاتی، مذهبی و مناسبتی با کیفیت بالا و چاپ آماده</p>
+                </a>
+                
+                <a href="business-cards.html" class="service-card">
+                    <i class="service-icon fas fa-id-card"></i>
+                    <h3>طراحی کارت ویزیت</h3>
+                    <p>کارت‌های ویزیت منحصر به فرد و حرفه‌ای برای هر نوع کسب‌وکاری</p>
+                </a>
+                
+                <a href="logos.html" class="service-card">
+                    <i class="service-icon fas fa-paint-brush"></i>
+                    <h3>طراحی لوگو و برند</h3>
+                    <p>خلق هویت بصری منحصر به فرد برای برند شما با طراحی لوگو حرفه‌ای</p>
+                </a>
+                
+                <a href="calendars.html" class="service-card">
+                    <i class="service-icon fas fa-calendar-alt"></i>
+                    <h3>طراحی تقویم</h3>
+                    <p>تقویم‌های دیواری و رومیزی با طرح‌های زیبا و ایده‌های خلاقانه</p>
+                </a>
+                
+                <a href="social-media.html" class="service-card">
+                    <i class="service-icon fab fa-instagram"></i>
+                    <h3>محتوای شبکه‌های اجتماعی</h3>
+                    <p>طراحی پست، استوری و کاور حرفه‌ای برای اینستاگرام، یوتیوب و دیگر شبکه‌ها</p>
+                </a>
+                
+                <a href="editing.html" class="service-card">
+                    <i class="service-icon fas fa-magic"></i>
+                    <h3>ویرایش و روتوش</h3>
+                    <p>ویرایش حرفه‌ای تصاویر، روتوش و افکت‌های خلاقانه</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+     <!-- Portfolio Preview Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title"> نمونه کارهای من </h2>
+            <p class="section-subtitle">برخی از جدیدترین و برجسته‌ترین پروژه‌های انجام شده</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-flag"></i>
+                        <div class="portfolio-overlay">
+                            <i class="overlay-icon fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">پوستر تبلیغاتی</span>
+                        <h4>پوستر فروشگاه آنلاین</h4>
+                        <p>طراحی پوستر تبلیغاتی برای فروشگاه مد و پوشاک با رویکرد مدرن</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-palette"></i>
+                        <div class="portfolio-overlay">
+                            <i class="overlay-icon fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">طراحی لوگو</span>
+                        <h4>لوگو تمامی برندها</h4>
+                        <p>طراحی هویت بصری کامل برای رستوران،بوتیک و... با المان‌های جذاب </p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fab fa-instagram"></i>
+                        <div class="portfolio-overlay">
+                            <i class="overlay-icon fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">محتوای فضای مجازی</span>
+                        <h4> یوتیوب،اینستاگرام و...</h4>
+                        <p>مجموعه پست‌های یکپارچه و هماهنگ برای یک برند </p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-id-card"></i>
+                        <div class="portfolio-overlay">
+                            <i class="overlay-icon fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">کارت ویزیت</span>
+                        <h4>کارت ویزیت مدرن</h4>
+                        <p>طراحی کارت ویزیت مینیمال و مدرن برای بیزینس،شرکت،مهندسی</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-calendar"></i>
+                        <div class="portfolio-overlay">
+                            <i class="overlay-icon fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">تقویم </span>
+                        <h4>انواع تقویم ها  </h4>
+                        <p>تقویم با طراحی سنتی و خوشنویسی زیبا برای هدیه سازمانی</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <i class="fas fa-camera"></i>
+                        <div class="portfolio-overlay">
+                            <i class="overlay-icon fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">ویرایش تصویر</span>
+                        <h4>روتوش و افکت‌های خلاقانه</h4>
+                        <p>ویرایش حرفه‌ای تصاویر با افکت‌های هنری و جذاب</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="2">۰</div>
+                    <div class="stat-label">سال تجربه کاری</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="127">۰</div>
+                    <div class="stat-label">پروژه موفق</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="125">۰</div>
+                    <div class="stat-label">مشتری راضی</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="98">۰</div>
+                    <div class="stat-label">رضایت مشتریان ٪</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">مهارت‌ها و تخصص‌ها</h2>
+            <p class="section-subtitle">تسلط کامل بر ابزارها و تکنیک‌های روز طراحی گرافیک</p>
+            
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Adobe Photoshop</span>
+                        <span class="skill-percentage">98%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="98"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Adobe Illustrator</span>
+                        <span class="skill-percentage">47%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="47"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">طراحی لوگو و برند</span>
+                        <span class="skill-percentage">79%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="79"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">UI/UX Design</span>
+                        <span class="skill-percentage">89%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="89"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Adobe Premiere & After Effects</span>
+                        <span class="skill-percentage">39%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="39"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">خوشنویسی و تایپوگرافی</span>
+                        <span class="skill-percentage">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="80"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">نظرات مشتریان</h2>
+            <p class="section-subtitle">آنچه مشتریان درباره کار من می‌گویند</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        کیفیت طراحی و خلاقیت ماه طرح فوق‌العاده بود. بنرهای تبلیغاتی که برای فروشگاه ما طراحی کردند، واقعاً توجه مشتریان را جلب کرد و فروش ما افزایش پیدا کرد.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ر.م</div>
+                        <div class="author-info">
+                            <h5>رضا محمدی</h5>
+                            <p>مدیر فروشگاه آنلاین</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        طراحی لوگو و هویت بصری برند ما دقیقاً همان چیزی بود که دنبالش بودیم. حرفه‌ای، خلاق و متفاوت. پیشنهاد می‌کنم حتماً با ماه طرح همکاری کنید.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">س.ا</div>
+                        <div class="author-info">
+                            <h5>سارا احمدی</h5>
+                            <p>صاحب برند آرایشی</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        از طراحی تقویم سازمانی که برای شرکت ما انجام دادند بسیار راضی هستیم. طراحی زیبا، کیفیت عالی و تحویل به موقع. بی‌شک دوباره سفارش می‌دهیم.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ع.ک</div>
+                        <div class="author-info">
+                            <h5>علی کریمی</h5>
+                            <p>مدیر منابع انسانی</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">تماس با من</h2>
+                <p class="section-subtitle">آماده همکاری در پروژه‌های جدید هستم</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="contact-icon fas fa-phone"></i>
+                        <h4>تلفن تماس</h4>
+                        <a href="tel:09961225672">09961225672</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="contact-icon fas fa-envelope"></i>
+                        <h4>ایمیل</h4>
+                        <a href="mailto:mohammadrezaasakereh0@gmail.com">mohammadrezaasakereh0@gmail.com</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="contact-icon fas fa-map-marker-alt"></i>
+                        <h4>آدرس</h4>
+                        <p>خوزستان، بندرماهشهر</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="contact-icon fas fa-clock"></i>
+                        <h4>ساعات کاری</h4>
+                        <p>شنبه تا پنج‌شنبه: 9 صبح تا 22 شب</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="اینستاگرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="تلگرام">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="واتساپ">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="لینکدین">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="بیهنس">
+                        <i class="fab fa-behance"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; ۱۴۰۴ <a href="#">ماه طرح</a> - با مدیریت محمدرضا عساکره. تمامی حقوق محفوظ است. <i class="fas fa-heart" style="color: #e74c3c;"></i></p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fab" id="fab" aria-label="بازگشت به بالا">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // ==================== Utility Functions ====================
+        const $ = (selector) => document.querySelector(selector);
+        const $$ = (selector) => document.querySelectorAll(selector);
+        
+        // ==================== Mobile Menu ====================
+        const menuToggle = $('#menuToggle');
+        const navMenu = $('#navMenu');
+        
+        menuToggle?.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav') && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+        
+        $$('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // ==================== Header Scroll Effect ====================
+        const header = $('#header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // ==================== Smooth Scrolling ====================
+        $$('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = $(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // ==================== Floating Action Button ====================
+        const fab = $('#fab');
+        
+        const toggleFAB = () => {
+            if (window.pageYOffset > 300) {
+                fab.classList.add('visible');
+            } else {
+                fab.classList.remove('visible');
+            }
+        };
+        
+        window.addEventListener('scroll', toggleFAB);
+        
+        fab?.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // ==================== Intersection Observer for Animations ====================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements
+        $$('.service-card, .portfolio-item, .skill-item, .testimonial-card, .contact-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // ==================== Counter Animation ====================
+        const animateCounter = (element) => {
+            const target = parseInt(element.dataset.target);
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    element.textContent = Math.floor(current).toLocaleString('fa-IR');
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString('fa-IR');
+                }
+            };
+            
+            updateCounter();
+        };
+        
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && !statNumber.classList.contains('animated')) {
+                        animateCounter(statNumber);
+                        statNumber.classList.add('animated');
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        $$('.stat-item').forEach(item => statsObserver.observe(item));
+        
+        // ==================== Skills Progress Animation ====================
+        const skillsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progress = entry.target.querySelector('.skill-progress');
+                    const value = progress.dataset.progress;
+                    progress.style.width = value + '%';
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        $$('.skill-item').forEach(item => skillsObserver.observe(item));
+        
+        // ==================== Keyboard Navigation ====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+        
+        // ==================== Page Load Animation ====================
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
